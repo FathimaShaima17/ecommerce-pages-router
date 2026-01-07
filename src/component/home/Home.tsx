@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Rating from "@/pages/component//rating/Rating";
+import Rating from "@/component//rating/Rating";
 import Products from "@/assets/product.jpg";
 import computer from "@/assets/computer and accessories.jpg";
 import fashion from "@/assets/fashion.jpg";

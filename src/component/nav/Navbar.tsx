@@ -12,7 +12,7 @@ import {
 } from "@heroicons/react/24/outline";
 import { useCart } from "@/context/cartContext";
 import { useRouter, useSearchParams } from "next/navigation";
-import SearchInput from "@/pages/component/searchInput/SearchInput";
+import SearchInput from "@/component/searchInput/SearchInput";
 
 const categories = [
   { name: "Electronics", slug: "electronics" },

@@ -2,7 +2,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { useCart } from "@/context/cartContext";
-import Rating from "@/pages/component/rating/Rating";
+import Rating from "@/component/rating/Rating";
 
 
 export default function ProductCard({ product }: { product: any }) {

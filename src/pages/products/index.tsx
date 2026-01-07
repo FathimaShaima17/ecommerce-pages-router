@@ -1,7 +1,7 @@
 'use client';
 import { useSearchParams } from "next/navigation";
 import { useEffect, useState, Suspense } from "react";
-import ProductCard from "@/pages/component/productCard/ProductCard";
+import ProductCard from "@/component/productCard/ProductCard";
 import { getAllProducts } from "@/service/product-service";
 
 function ProductsList() {

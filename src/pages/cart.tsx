@@ -1,7 +1,7 @@
 'use client';
 import React from "react";
 import { useCart } from "../context/cartContext";
-import CartItem from "./component/cartItem/CartItem";
+import CartItem from "../component/cartItem/CartItem";
 import Image from "next/image";
 import Link from "next/link";
 import CartImage from '@/assets/cart.jpg';

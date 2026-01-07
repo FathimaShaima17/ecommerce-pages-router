@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { Geist, Geist_Mono } from "next/font/google";
-import Banner from '@/pages/component/banner/Banner';
-import HomeCards from "./component/home/Home";
+import Banner from '@/component/banner/Banner';
+import HomeCards from "../component/home/Home";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",

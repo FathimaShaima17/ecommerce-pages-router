@@ -2,9 +2,9 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import { useParams } from "next/navigation";
-import AddToCartButton from "../component/addtoCartButton/AddToCartButton";
+import AddToCartButton from "../../component/addtoCartButton/AddToCartButton";
 import { getProductById } from "../../service/product-service";
-import Rating from "../component/rating/Rating";
+import Rating from "../../component/rating/Rating";
 
 export default function ProductDetailPage() {
   const params = useParams();
