@@ -1,40 +1,33 @@
-'use client';
-import React from 'react';
-import Link from 'next/link';
-import { useState,useEffect } from 'react';
-import { Disclosure } from '@headlessui/react';
+"use client";
+import React, { Suspense } from "react";
+import Link from "next/link";
+import { useState, useEffect } from "react";
+import { Disclosure } from "@headlessui/react";
 import {
   Bars3Icon,
   XMarkIcon,
   BellIcon,
-  MagnifyingGlassIcon,
   ShoppingCartIcon,
   UserIcon,
-} from '@heroicons/react/24/outline';
-import { useCart } from '@/pages/cartContext';
+} from "@heroicons/react/24/outline";
+import { useCart } from "@/pages/cartContext";
 import { useRouter, useSearchParams } from "next/navigation";
-
-
-
+import SearchInput from "@/pages/component/searchInput/SearchInput";
 
 const categories = [
-  { name: 'Electronics', slug: 'electronics' },
+  { name: "Electronics", slug: "electronics" },
   { name: "Men's Clothing", slug: "men's clothing" },
   { name: "Women's Clothing", slug: "women's clothing" },
-  { name: 'Jewelery', slug: 'jewelery' },
+  { name: "Jewelery", slug: "jewelery" },
 ];
 
-export default function Navbar() {
+function NavbarContent() {
   const { cart } = useCart();
-
   const [email, setEmail] = useState<string | null>(null);
-
   const router = useRouter();
-const searchParams = useSearchParams();
-const currentSearch = searchParams.get("q") || "";
+  const searchParams = useSearchParams();
+  const currentSearch = searchParams.get("q") || "";
 
-
-  // email from localStorae
   useEffect(() => {
     if (typeof window !== "undefined") {
       const storedEmail = localStorage.getItem("email");
@@ -45,18 +38,15 @@ const currentSearch = searchParams.get("q") || "";
   const handleLogout = () => {
     localStorage.removeItem("email");
     setEmail(null);
-    window.location.href = "/login"; 
+    window.location.href = "/login";
   };
 
   return (
     <Disclosure as="nav" className="bg-white shadow sticky top-0 z-50">
       {({ open }) => (
         <>
-        
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="flex h-16 justify-between items-center">
-
-          
               <div className="flex items-center sm:hidden">
                 <Disclosure.Button className="inline-flex items-center justify-center rounded-md p-2 text-gray-700 hover:bg-gray-100">
                   {open ? (
@@ -67,31 +57,16 @@ const currentSearch = searchParams.get("q") || "";
                 </Disclosure.Button>
               </div>
 
-              {/* Logo */}
               <Link href="/" className="text-xl font-bold text-gray-900">
                 Buy<span className="text-blue-500">Nest</span>
               </Link>
-            
-              <div className="hidden sm:flex flex-1 max-w-md mx-8">
-                <div className="relative w-full">
-                  <MagnifyingGlassIcon className="absolute left-3 top-2.5 h-5 w-5 text-black-400" />
-                 <input
-  type="search"
-  placeholder="Search products"
-  defaultValue={currentSearch}
-  onChange={(e) =>
-    router.push(`/products?q=${encodeURIComponent(e.target.value)}`)
-  }
-  className="w-full rounded-md border border-gray-300 py-2 pl-10 text-sm focus:ring-blue-500 focus:border-blue-500 text-gray-500"
-/>
 
-                </div>
+              <div className="hidden sm:flex flex-1 max-w-md mx-8">
+                <SearchInput />
               </div>
 
-        
-<div className="hidden sm:flex items-center space-x-6 text-black">
-                  
-                  <Link href="/" className="text-sm font-medium">
+              <div className="hidden sm:flex items-center space-x-6 text-black">
+                <Link href="/" className="text-sm font-medium">
                   Home
                 </Link>
                 <Link href="/products" className="text-sm font-medium">
@@ -106,7 +81,6 @@ const currentSearch = searchParams.get("q") || "";
                   Contact
                 </Link>
 
-      
                 <Link href="/cart" className="relative">
                   <ShoppingCartIcon className="h-6 w-6" />
                   {cart.length > 0 && (
@@ -118,20 +92,22 @@ const currentSearch = searchParams.get("q") || "";
 
                 <BellIcon className="h-6 w-6 text-gray-700" />
 
-        
                 {!email ? (
-                  <Link href="/login" className="flex items-center gap-1 text-sky-600 hover:text-sky-700">
+                  <Link
+                    href="/login"
+                    className="flex items-center gap-1 text-sky-600 hover:text-sky-700"
+                  >
                     <UserIcon className="h-6 w-6" />
                     Login
                   </Link>
                 ) : (
-                  <button onClick={handleLogout} className="flex items-center gap-1 text-blue-600 font-semibold">
-                     <UserIcon className="h-6 w-6" /> {email} | Logout
+                  <button
+                    onClick={handleLogout}
+                    className="flex items-center gap-1 text-blue-600 font-semibold"
+                  >
+                    <UserIcon className="h-6 w-6" /> {email} | Logout
                   </button>
                 )}
-
-
-
               </div>
             </div>
           </div>
@@ -149,7 +125,9 @@ const currentSearch = searchParams.get("q") || "";
                 {categories.map((category) => (
                   <Link
                     key={category.slug}
-                    href={`/products?category=${encodeURIComponent(category.slug)}`}
+                    href={`/products?category=${encodeURIComponent(
+                      category.slug
+                    )}`}
                     className="text-sm font-medium text-gray-700 hover:text-gray-900"
                   >
                     {category.name}
@@ -174,7 +152,9 @@ const currentSearch = searchParams.get("q") || "";
               {categories.map((category) => (
                 <Link
                   key={category.slug}
-                  href={`/products?category=${encodeURIComponent(category.slug)}`}
+                  href={`/products?category=${encodeURIComponent(
+                    category.slug
+                  )}`}
                   className="block py-2"
                 >
                   {category.name}
@@ -192,5 +172,13 @@ const currentSearch = searchParams.get("q") || "";
         </>
       )}
     </Disclosure>
+  );
+}
+
+export default function Navbar() {
+  return (
+    <Suspense fallback={<div className="h-16 bg-white shadow"></div>}>
+      <NavbarContent />
+    </Suspense>
   );
 }
