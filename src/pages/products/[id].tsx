@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import { useParams } from "next/navigation";
 import AddToCartButton from "../component/addtoCartButton/AddToCartButton";
-import { getProductById } from "../product-service";
+import { getProductById } from "../../service/product-service";
 import Rating from "../component/rating/Rating";
 
 export default function ProductDetailPage() {
