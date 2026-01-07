@@ -1,5 +1,5 @@
 'use client';
-import { useCart } from "@/pages/cartContext";
+import { useCart } from "@/context/cartContext";
 export default function CartItem({ item }: { item: any }) {
   const { increaseQty, decreaseQty, removeFromCart } = useCart();
 

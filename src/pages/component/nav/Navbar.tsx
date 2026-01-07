@@ -10,7 +10,7 @@ import {
   ShoppingCartIcon,
   UserIcon,
 } from "@heroicons/react/24/outline";
-import { useCart } from "@/pages/cartContext";
+import { useCart } from "@/context/cartContext";
 import { useRouter, useSearchParams } from "next/navigation";
 import SearchInput from "@/pages/component/searchInput/SearchInput";
 

@@ -1,7 +1,7 @@
 'use client';
 import Link from "next/link";
 import Image from "next/image";
-import { useCart } from "@/pages/cartContext";
+import { useCart } from "@/context/cartContext";
 import Rating from "@/pages/component/rating/Rating";
 
 

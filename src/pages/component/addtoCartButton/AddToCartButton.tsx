@@ -1,5 +1,5 @@
 'use client';
-import { useCart } from "@/pages/cartContext";
+import { useCart } from "@/context/cartContext";
 interface AddToCartButtonProps {
   product: any;
   className?: string; 
